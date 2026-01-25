@@ -21,6 +21,8 @@ build/
 !*.config.js
 !*.config.mjs
 !eslint.config.mjs
+!scripts/*.js
+!src/swagger.js
 
 # Environment
 .env
