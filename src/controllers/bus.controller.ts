@@ -1,3 +1,52 @@
+/**
+ * @swagger
+ * /api/v1/admin/buses:
+ *   get:
+ *     summary: Get all buses
+ *     tags: [Bus]
+ *     responses:
+ *       200:
+ *         description: List of buses
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Bus'
+ *
+ * /api/v1/admin/buses/{id}:
+ *   get:
+ *     summary: Get a bus by ID
+ *     tags: [Bus]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Numeric ID of the bus
+ *     responses:
+ *       200:
+ *         description: Bus found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Bus'
+ *       404:
+ *         description: Bus not found
+ *
+ * components:
+ *   schemas:
+ *     Bus:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         name:
+ *           type: string
+ *         status:
+ *           type: string
+ */
 // src/controllers/bus.controller.ts
 import { Request, Response } from 'express';
 import * as busService from '../services/bus.service';

@@ -1,3 +1,219 @@
+/**
+ * @swagger
+ * /api/v1/admin/stocks:
+ *   get:
+ *     summary: List all stocks
+ *     tags: [Stock]
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *         description: Page number
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *         description: Items per page
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         description: Search term
+ *       - in: query
+ *         name: status
+ *         schema:
+ *           type: string
+ *         description: Filter by status
+ *       - in: query
+ *         name: category
+ *         schema:
+ *           type: string
+ *         description: Filter by category
+ *       - in: query
+ *         name: fromDate
+ *         schema:
+ *           type: string
+ *           format: date
+ *         description: Filter from date
+ *       - in: query
+ *         name: toDate
+ *         schema:
+ *           type: string
+ *           format: date
+ *         description: Filter to date
+ *     responses:
+ *       200:
+ *         description: List of stocks
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Stock'
+ *                 meta:
+ *                   type: object
+ *   post:
+ *     summary: Create a new stock
+ *     tags: [Stock]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/StockInput'
+ *     responses:
+ *       201:
+ *         description: Stock created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Stock'
+ *
+ * /api/v1/admin/stocks/{id}:
+ *   get:
+ *     summary: Get stock by ID
+ *     tags: [Stock]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Stock ID
+ *     responses:
+ *       200:
+ *         description: Stock found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Stock'
+ *       404:
+ *         description: Stock not found
+ *   patch:
+ *     summary: Update a stock
+ *     tags: [Stock]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Stock ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/StockUpdate'
+ *     responses:
+ *       200:
+ *         description: Stock updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Stock'
+ *   delete:
+ *     summary: Delete a stock
+ *     tags: [Stock]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Stock ID
+ *     responses:
+ *       200:
+ *         description: Stock deleted
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *
+ * /api/v1/admin/stocks/{stockId}/batch/{batchId}/delete:
+ *   patch:
+ *     summary: Soft delete a batch from stock
+ *     tags: [Stock]
+ *     parameters:
+ *       - in: path
+ *         name: stockId
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Stock ID
+ *       - in: path
+ *         name: batchId
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Batch ID
+ *     responses:
+ *       200:
+ *         description: Batch soft deleted
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *
+ * components:
+ *   schemas:
+ *     Stock:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         itemId:
+ *           type: integer
+ *         quantity:
+ *           type: number
+ *         status:
+ *           type: string
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *         updatedAt:
+ *           type: string
+ *           format: date-time
+ *     StockInput:
+ *       type: object
+ *       required:
+ *         - itemId
+ *         - reorderLevel
+ *         - currentStock
+ *         - batches
+ *       properties:
+ *         itemId:
+ *           type: integer
+ *         reorderLevel:
+ *           type: number
+ *         currentStock:
+ *           type: number
+ *         batches:
+ *           type: array
+ *           items:
+ *             type: object
+ *     StockUpdate:
+ *       type: object
+ *       properties:
+ *         reorderLevel:
+ *           type: number
+ *         status:
+ *           type: string
+ *         batches:
+ *           type: array
+ *           items:
+ *             type: object
+ */
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth';
 import { logger } from '../config/logger';

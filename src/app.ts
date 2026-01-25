@@ -19,6 +19,8 @@ import adminBatchRoutes from './routes/admin/batch.routes';
 import adminBusRoutes from './routes/admin/bus.routes';
 import adminBusOperationRoutes from './routes/admin/bus-operation.routes';
 import adminDisposalRoutes from './routes/admin/disposal.routes';
+// Swagger API docs
+const swaggerSetup = require('./swagger');
 
 export const createApp = (): Application => {
   const app = express();
@@ -107,6 +109,10 @@ export const createApp = (): Application => {
   
   // Integration routes (for microservice-to-microservice communication)
   // TODO: Add integration routes as needed
+
+
+  // Mount Swagger docs (before 404 handler)
+  swaggerSetup(app);
 
   // 404 handler
   app.use((_req, res) => {

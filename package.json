@@ -34,6 +34,8 @@
     "next": "^15.5.7",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "uuid": "^11.1.0",
     "winston": "^3.18.3",
     "ws": "^8.19.0",

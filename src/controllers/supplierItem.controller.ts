@@ -1,3 +1,214 @@
+/**
+ * @swagger
+ * /api/v1/admin/supplier-items:
+ *   get:
+ *     summary: List supplier-item relations
+ *     tags: [SupplierItem]
+ *     parameters:
+ *       - in: query
+ *         name: item_id
+ *         schema:
+ *           type: string
+ *         description: Filter by item ID
+ *       - in: query
+ *         name: supplier_id
+ *         schema:
+ *           type: integer
+ *         description: Filter by supplier ID
+ *     responses:
+ *       200:
+ *         description: List of supplier-item relations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/SupplierItem'
+ *   post:
+ *     summary: Create a supplier-item relation
+ *     tags: [SupplierItem]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SupplierItemInput'
+ *     responses:
+ *       201:
+ *         description: Supplier-item created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SupplierItem'
+ *   patch:
+ *     summary: Update a supplier-item relation
+ *     tags: [SupplierItem]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SupplierItemPatch'
+ *     responses:
+ *       200:
+ *         description: Supplier-item updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SupplierItem'
+ *   delete:
+ *     summary: Delete a supplier-item relation
+ *     tags: [SupplierItem]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SupplierItemDelete'
+ *     responses:
+ *       200:
+ *         description: Supplier-item deleted
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *
+ * /api/v1/admin/supplier-items/{supplierCode}/{itemCode}:
+ *   get:
+ *     summary: Get supplier-item by supplier and item code
+ *     tags: [SupplierItem]
+ *     parameters:
+ *       - in: path
+ *         name: supplierCode
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: Supplier code
+ *       - in: path
+ *         name: itemCode
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: Item code
+ *     responses:
+ *       200:
+ *         description: Supplier-item found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SupplierItem'
+ *       404:
+ *         description: Not found
+ *
+ * /api/v1/admin/supplier-items/relation:
+ *   post:
+ *     summary: Create supplier-item relation (from purchase request)
+ *     tags: [SupplierItem]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SupplierItemRelationInput'
+ *     responses:
+ *       201:
+ *         description: Relation created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   $ref: '#/components/schemas/SupplierItem'
+ *
+ * components:
+ *   schemas:
+ *     SupplierItem:
+ *       type: object
+ *       properties:
+ *         supplier_id:
+ *           type: integer
+ *         item_id:
+ *           type: integer
+ *         supplier_unit_id:
+ *           type: integer
+ *         conversion_amount:
+ *           type: number
+ *         unit_price:
+ *           type: number
+ *         description:
+ *           type: string
+ *         is_recorded:
+ *           type: boolean
+ *     SupplierItemInput:
+ *       type: object
+ *       required:
+ *         - supplier_id
+ *         - item_id
+ *         - unit_price
+ *       properties:
+ *         supplier_id:
+ *           type: integer
+ *         item_id:
+ *           type: integer
+ *         unit_price:
+ *           type: number
+ *         description:
+ *           type: string
+ *     SupplierItemPatch:
+ *       type: object
+ *       required:
+ *         - supplier_id
+ *         - item_id
+ *       properties:
+ *         supplier_id:
+ *           type: integer
+ *         item_id:
+ *           type: integer
+ *         unit_price:
+ *           type: number
+ *         description:
+ *           type: string
+ *     SupplierItemDelete:
+ *       type: object
+ *       required:
+ *         - supplier_id
+ *         - item_id
+ *       properties:
+ *         supplier_id:
+ *           type: integer
+ *         item_id:
+ *           type: integer
+ *     SupplierItemRelationInput:
+ *       type: object
+ *       required:
+ *         - supplierCode
+ *         - itemCode
+ *         - unitPrice
+ *       properties:
+ *         supplierCode:
+ *           type: string
+ *         itemCode:
+ *           type: string
+ *         unitPrice:
+ *           type: number
+ *         supplierUnitId:
+ *           type: integer
+ *         conversionAmount:
+ *           type: number
+ *         description:
+ *           type: string
+ *         createdBy:
+ *           type: string
+ */
 import { Request, Response, NextFunction } from 'express';
 import { supplierItemService } from '../services/supplierItem.service';
 import { logger } from '../config/logger';

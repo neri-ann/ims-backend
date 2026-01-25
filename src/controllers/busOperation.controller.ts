@@ -1,3 +1,35 @@
+/**
+ * @swagger
+ * /api/v1/admin/bus-operation:
+ *   get:
+ *     summary: Get active buses for operation
+ *     tags: [BusOperation]
+ *     responses:
+ *       200:
+ *         description: List of active buses for operation
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/BusOperationBus'
+ *
+ * components:
+ *   schemas:
+ *     BusOperationBus:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         license_plate:
+ *           type: string
+ *         body_number:
+ *           type: string
+ *         type:
+ *           type: string
+ *         capacity:
+ *           type: integer
+ */
 // src/controllers/busOperation.controller.ts
 import { Request, Response } from 'express';
 import * as busService from '../services/bus.service';

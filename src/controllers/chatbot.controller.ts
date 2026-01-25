@@ -1,3 +1,66 @@
+/**
+ * @swagger
+ * /api/v1/admin/chatbot:
+ *   post:
+ *     summary: Send a chat message (with optional audio/file)
+ *     tags: [Chatbot]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               message:
+ *                 type: string
+ *               history:
+ *                 type: string
+ *                 description: JSON stringified array of chat history
+ *               audio:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       200:
+ *         description: Chatbot response
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     response:
+ *                       type: string
+ *                     timestamp:
+ *                       type: string
+ *                       format: date-time
+ *
+ * /api/v1/admin/chatbot/greeting:
+ *   get:
+ *     summary: Get initial greeting
+ *     tags: [Chatbot]
+ *     responses:
+ *       200:
+ *         description: Greeting message
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     response:
+ *                       type: string
+ *                     timestamp:
+ *                       type: string
+ *                       format: date-time
+ */
 import { Request, Response, NextFunction } from 'express';
 import { chatbotService } from '../services/chatbot.service';
 import { logger } from '../config/logger';

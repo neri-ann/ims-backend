@@ -1,3 +1,213 @@
+/**
+ * @swagger
+ * /api/v1/admin/suppliers:
+ *   get:
+ *     summary: List all suppliers
+ *     tags: [Supplier]
+ *     responses:
+ *       200:
+ *         description: List of suppliers
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Supplier'
+ *   post:
+ *     summary: Create a new supplier
+ *     tags: [Supplier]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SupplierInput'
+ *     responses:
+ *       201:
+ *         description: Supplier created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Supplier'
+ *
+ * /api/v1/admin/suppliers/{id}:
+ *   get:
+ *     summary: Get supplier by ID or code
+ *     tags: [Supplier]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: Supplier ID or code
+ *     responses:
+ *       200:
+ *         description: Supplier found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   $ref: '#/components/schemas/Supplier'
+ *       404:
+ *         description: Supplier not found
+ *   put:
+ *     summary: Update a supplier
+ *     tags: [Supplier]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: Supplier ID or code
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SupplierInput'
+ *     responses:
+ *       200:
+ *         description: Supplier updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   $ref: '#/components/schemas/Supplier'
+ *
+ * /api/v1/admin/suppliers/unrecorded:
+ *   post:
+ *     summary: Create unrecorded supplier (from purchase request)
+ *     tags: [Supplier]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - supplierName
+ *             properties:
+ *               supplierName:
+ *                 type: string
+ *               contactNumber:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               street:
+ *                 type: string
+ *               barangay:
+ *                 type: string
+ *               city:
+ *                 type: string
+ *               province:
+ *                 type: string
+ *               createdBy:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: Unrecorded supplier created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     supplier_code:
+ *                       type: string
+ *                     supplier_name:
+ *                       type: string
+ *                     contact_number:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                     street:
+ *                       type: string
+ *                     barangay:
+ *                       type: string
+ *                     city:
+ *                       type: string
+ *                     province:
+ *                       type: string
+ *                     status:
+ *                       type: string
+ *                     is_recorded:
+ *                       type: boolean
+ *
+ * components:
+ *   schemas:
+ *     Supplier:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         supplier_id:
+ *           type: string
+ *         supplier_name:
+ *           type: string
+ *         contact_number:
+ *           type: string
+ *         email:
+ *           type: string
+ *         street:
+ *           type: string
+ *         barangay:
+ *           type: string
+ *         city:
+ *           type: string
+ *         province:
+ *           type: string
+ *         status:
+ *           type: string
+ *         remarks:
+ *           type: string
+ *         date_created:
+ *           type: string
+ *           format: date-time
+ *         date_updated:
+ *           type: string
+ *           format: date-time
+ *         isdeleted:
+ *           type: boolean
+ *     SupplierInput:
+ *       type: object
+ *       required:
+ *         - supplier_name
+ *         - contact_number
+ *         - email
+ *       properties:
+ *         supplier_name:
+ *           type: string
+ *         contact_number:
+ *           type: string
+ *         email:
+ *           type: string
+ *         street:
+ *           type: string
+ *         barangay:
+ *           type: string
+ *         city:
+ *           type: string
+ *         province:
+ *           type: string
+ *         status:
+ *           type: string
+ *         remarks:
+ *           type: string
+ */
 import { Request, Response, NextFunction } from 'express';
 import { supplierService } from '../services/supplier.service';
 import type { supplier as Supplier } from '@prisma/client';

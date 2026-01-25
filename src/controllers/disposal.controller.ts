@@ -1,3 +1,79 @@
+/**
+ * @swagger
+ * /api/v1/admin/disposals/bus:
+ *   get:
+ *     summary: List all bus disposals
+ *     tags: [Disposal]
+ *     responses:
+ *       200:
+ *         description: List of bus disposals
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Disposal'
+ *
+ * /api/v1/admin/disposals/stock:
+ *   get:
+ *     summary: List all stock disposals
+ *     tags: [Disposal]
+ *     responses:
+ *       200:
+ *         description: List of stock disposals
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Disposal'
+ *
+ * /api/v1/admin/disposals/{id}:
+ *   get:
+ *     summary: Get disposal by ID
+ *     tags: [Disposal]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Disposal ID
+ *     responses:
+ *       200:
+ *         description: Disposal found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Disposal'
+ *       404:
+ *         description: Not found
+ *
+ * components:
+ *   schemas:
+ *     Disposal:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         bus_id:
+ *           type: integer
+ *         stock_id:
+ *           type: integer
+ *         batch_id:
+ *           type: integer
+ *         disposal_date:
+ *           type: string
+ *           format: date-time
+ *         reason:
+ *           type: string
+ *         bus:
+ *           type: object
+ *         stock:
+ *           type: object
+ *         batch:
+ *           type: object
+ */
 
 import { Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
