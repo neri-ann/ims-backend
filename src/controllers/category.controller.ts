@@ -1,3 +1,113 @@
+/**
+ * @swagger
+ * /api/v1/admin/categories:
+ *   get:
+ *     summary: List all categories
+ *     tags: [Category]
+ *     responses:
+ *       200:
+ *         description: List of categories
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Category'
+ *   post:
+ *     summary: Create a new category
+ *     tags: [Category]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CategoryInput'
+ *     responses:
+ *       201:
+ *         description: Category created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Category'
+ *
+ * /api/v1/admin/categories/{id}:
+ *   get:
+ *     summary: Get category by ID
+ *     tags: [Category]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Category ID
+ *     responses:
+ *       200:
+ *         description: Category found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Category'
+ *       400:
+ *         description: Invalid id
+ *   put:
+ *     summary: Update a category
+ *     tags: [Category]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Category ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CategoryInput'
+ *     responses:
+ *       200:
+ *         description: Category updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Category'
+ *   delete:
+ *     summary: Delete a category
+ *     tags: [Category]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: Category ID
+ *     responses:
+ *       204:
+ *         description: Category deleted
+ *
+ * components:
+ *   schemas:
+ *     Category:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         category_name:
+ *           type: string
+ *         description:
+ *           type: string
+ *     CategoryInput:
+ *       type: object
+ *       required:
+ *         - category_name
+ *       properties:
+ *         category_name:
+ *           type: string
+ *         description:
+ *           type: string
+ */
 import { Request, Response, NextFunction } from 'express';
 import { categoryService } from '../services/category.service';
 import type { CategoryCreateData, CategoryUpdateData } from '../services/category.service';

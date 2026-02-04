@@ -1,4 +1,111 @@
 /**
+ * @swagger
+ * /api/v1/admin/batches/consumable:
+ *   get:
+ *     summary: Get consumable batches
+ *     tags: [Batch]
+ *     responses:
+ *       200:
+ *         description: List of consumable batches
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 message:
+ *                   type: string
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Batch'
+ *                 meta:
+ *                   type: object
+ *                   properties:
+ *                     total:
+ *                       type: integer
+ *
+ * /api/v1/admin/batches/non-consumable:
+ *   get:
+ *     summary: Get non-consumable batches
+ *     tags: [Batch]
+ *     responses:
+ *       200:
+ *         description: List of non-consumable batches
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 message:
+ *                   type: string
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Batch'
+ *                 meta:
+ *                   type: object
+ *                   properties:
+ *                     total:
+ *                       type: integer
+ *
+ * /api/v1/admin/batches/deduct:
+ *   patch:
+ *     summary: Deduct quantity from batches by stock_id
+ *     tags: [Batch]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - stockId
+ *               - quantity
+ *             properties:
+ *               stockId:
+ *                 type: integer
+ *               quantity:
+ *                 type: number
+ *     responses:
+ *       200:
+ *         description: Deduction result
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 message:
+ *                   type: string
+ *                 data:
+ *                   type: object
+ *
+ * components:
+ *   schemas:
+ *     Batch:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         name:
+ *           type: string
+ *         status:
+ *           type: string
+ *         quantity:
+ *           type: number
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *         updatedAt:
+ *           type: string
+ *           format: date-time
+ */
+/**
  * Batch Controller
  * Handles HTTP request/response for batch management endpoints
  */
